@@ -4,7 +4,7 @@ import { addTodo } from './add-todo.functions'
 import { AddTodoSchema } from './add-todo.schema'
 
 export function AddTodo() {
-  const [state, action, isPending] = useActionState<AddTodoSchema, FormData>(
+  const [, action, isPending] = useActionState<AddTodoSchema, FormData>(
     (_, fd) => {
       return addTodo({ data: fd })
     },
