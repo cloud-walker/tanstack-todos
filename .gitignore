@@ -1,3 +1,4 @@
 node_modules
 .fallow
 .tanstack
+*.jsonl

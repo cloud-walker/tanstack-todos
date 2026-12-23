@@ -1,26 +1,22 @@
 import { http, HttpResponse } from 'msw/http'
 
-import { addTodo } from '~/features/add-todo/add-todo.functions'
-import { AddTodoSchema } from '~/features/add-todo/add-todo.schema'
+import { createTodo } from '~/services/todo'
+import type { PersistedTodo } from '~/services/todo'
 
-type AddTodoResult = Awaited<ReturnType<typeof addTodo>>
+export const persistedTodo: PersistedTodo = {
+  id: '3f0c8a52-6d1e-4b7a-9c35-2e8f1a7b4d60',
+  title: 'Buy groceries',
+  description: '',
+  status: 'ready',
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+}
 
+// Canned responses only: validation and persistence belong to the server tests.
 // The client of a server function reads a JSON body as `{ result }` on success
-// and `{ error }` on failure (the call rejects with the value of `error`).
+// and `{ error }` on failure. Override per test with `network.use(...)`.
 export const handlers = [
-  // Mirrors the real `addTodo` handler: validates the form data with the same
-  // schema and returns the parsed todo.
-  http.post(addTodo.url, async ({ request }) => {
-    const formData = await request.formData()
-    const parsed = AddTodoSchema.safeParse(Object.fromEntries(formData))
-
-    if (!parsed.success) {
-      return HttpResponse.json(
-        { error: { name: parsed.error.name, message: parsed.error.message, issues: parsed.error.issues } },
-        { status: 400 },
-      )
-    }
-
-    return HttpResponse.json({ result: parsed.data satisfies AddTodoResult })
-  }),
+  http.post(createTodo.url, () =>
+    HttpResponse.json({ result: persistedTodo }),
+  ),
 ]

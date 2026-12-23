@@ -1,20 +1,21 @@
 import { useActionState } from 'react'
 
-import { addTodo } from './add-todo.functions'
-import { AddTodoSchema } from './add-todo.schema'
+import { createTodo, Todo } from '~/services/todo'
 
 export function AddTodo() {
-  const [, action, isPending] = useActionState<AddTodoSchema, FormData>(
-    (_, fd) => {
-      return addTodo({ data: fd })
-    },
+  const [, action, isPending] = useActionState<Todo, FormData>(
+    (_, fd) => createTodo({ data: fd }),
     {
-      todo: '',
+      title: '',
+      description: '',
+      status: 'ready',
     },
   )
   return (
     <form action={action}>
-      <input type="text" name="todo" aria-label="Todo text" />
+      <input type="hidden" name="description" value="" readOnly />
+      <input type="hidden" name="status" value="ready" readOnly />
+      <input type="text" name="title" aria-label="Todo text" />
       <button type="submit" disabled={isPending}>
         Create todo
       </button>
