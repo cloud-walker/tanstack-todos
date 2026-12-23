@@ -33,6 +33,8 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
+Tests run headless. To watch them in a browser window, run `pnpm test --browser.headless=false`.
+
 ## Limits
 
 - The `{ result }` / `{ error }` response body is what Start's client accepts in the version used here. It is not a documented contract and may change.
