@@ -12,7 +12,7 @@ const PersistedEntity = z.object({
   updatedAt: z.iso.datetime(),
 })
 
-export const Todo = z.object({
+const Todo = z.object({
   title: z.string().min(1).max(100),
   description: z.string(),
   status: z.enum(['ready', 'progress', 'done']),
